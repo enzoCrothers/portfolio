@@ -1,0 +1,232 @@
+/* =====================================================================
+
+   Organisation :
+    I ) Version desktop
+     1. Header          : header (fenêtre de terminal et boutons)
+     2. A PROPOS         : #apropos
+     3. CARTES           : #projets, #competences et #contact
+     4. CONTACT          : #contact (texte et liens)
+    II ) Version mobile (tablette puis téléphone)
+     1. PARTIE COMMUNE   : nav, main, footer
+     2. ACCUEIL          : header
+     3. A PROPOS         : #apropos
+     4. CARTES           : #projets, #competences et #contact
+     5. CONTACT          : #contact
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* =====================================================================
+   I) VERSION DESKTOP
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. Header
+   ===================================================================== */
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+html {
+    scroll-behavior: smooth;
+}
+
+body,
+header,
+footer {
+    margin: 0;
+}
+
+body {
+    padding: 0 20%;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background-color: #16181e;
+    color: #e8eaf0;
+    line-height: 1.6;
+}
+
+
+header nav {
+    position: relative;
+    display: grid;
+    padding: 0.8em 1.2em;
+    font-size: 0.9em;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+header nav::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    border-bottom: solid 2px #2e333f;
+}
+
+header > nav > ul {
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    gap: 1.2em;
+}
+
+header span {
+    color: #5eead4;
+    font-weight: bold;
+}
+
+a {
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    text-decoration: none;
+    color: rgb(163, 170, 186);
+}
+
+header > div {
+    margin: 2em 0;
+    background-color: #1e2129;
+    border: solid 2px #2e333f;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+header div > p:nth-child(1) {
+    background-color: #2e333f;
+    margin: 0;
+    padding: 0.8em 1.2em;
+    color: rgb(163, 170, 186);
+}
+
+header > div h1 {
+    font-weight: bolder;
+    font-size: 5em;
+    margin: 0.4em 0 0 0;
+}
+
+header > div h1::first-letter {
+    font-weight: bolder;
+    font-size: 0.6em;
+}
+
+header > div h1::after {
+    content: "";
+    display: inline-block;
+    width: 0.6em;
+    height: 1em;
+    margin-left: 0.15em;
+    background-color: #5eead4;
+    vertical-align: middle;
+    animation: terminal-cursor 1s steps(2, start) infinite;
+}
+
+@keyframes terminal-cursor {
+    to {
+        visibility: hidden;
+    }
+}
+
+header > div > div {
+    padding: 0.8em 1.2em;
+}
+
+header > div p {
+    color: rgb(163, 170, 186);
+}
+
+header > ul {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    gap: 1.2em;
+    list-style: none;
+    padding: 0;
+    padding-bottom: 1.2em;
+}
+
+header > ul::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    border-bottom: solid 2px #2e333f;
+}
+
+header > ul li {
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    border-radius: 20px;
+    background-color: #1e2129;
+    border: solid 2px #1e2129;
+    padding: 0.8em 1.2em;
+}
+
+header > ul li a {
+    color: white;
+}
+
+header > ul li:hover a {
+    color: #16181e;
+}
+
+header > ul li:hover {
+    background-color: #5eead4;
+}
+
+/* =====================================================================
+   2. A Propos
+   ===================================================================== */
+
+main {
+    counter-reset: sec;
+}
+
+article > h2 {
+    counter-increment: sec;
+    font-size: 2.5em;
+    margin: 0.5em 0;
+}
+
+article > p {
+    max-width: 68ch;
+    font-size: 1.1em;
+    line-height: 1.8;
+}
+
+article > ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    list-style: none;
+    padding: 0;
+    gap: 1.2em;
+}
+
+article#apropos > ul li {
+    color: #2dd4bf;
+    border: solid 2px #2dd4bf; 
+    padding: 0.4em 0.6em;
+    background-color: rgba(45, 212, 191, 0.1);
+    border-radius: 20px;
+}
+
+article > h2::before {
+    content: '0' counter(sec) '. ';
+    color: #5eead4;
+    font-size: 0.8em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    header h1::after {
+        animation: none;
+    }
+}
+
